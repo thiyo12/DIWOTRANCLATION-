@@ -140,6 +140,7 @@ Admin endpoints (require the `ssx_session` cookie set at `/admin/api/login`):
 
 ## Notes
 
+- Security review and release gates: see [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).
 - **Launch payments use manual TWINT / bank-transfer confirmation.** A real TWINT Payment Link may be configured; later this can be replaced with a PSP/webhook integration.
   (e.g. Stripe, Braintree, Saferpay) behind `POST /api/bookings` when going live.
 - Booking created through the site is stored in **SQLite**; when the backend

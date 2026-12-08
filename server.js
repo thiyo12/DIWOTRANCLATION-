@@ -1867,7 +1867,9 @@ if (require.main === module) {
   sweepExpiredPayments();
   setInterval(runCleanup, 12 * 3600000);
   setInterval(sweepExpiredPayments, 2 * 60 * 1000);
-  app.listen(PORT, process.env.HOST || (IS_PROD ? "127.0.0.1" : undefined), () => {
+  // Containers must bind to all interfaces so Dokploy's reverse proxy can reach
+  // the app. Keep HOST configurable for hosts with a different network layout.
+  app.listen(PORT, process.env.HOST || (IS_PROD ? "0.0.0.0" : undefined), () => {
     console.log("");
     console.log("  Ssaaxcy Solutions — Swiss digital concierge");
     console.log("  Site    → http://localhost:" + PORT + "/");
